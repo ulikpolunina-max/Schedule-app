@@ -30,7 +30,28 @@ function getCurrentDayNumber(date = new Date()) {
   return day.toString();
 }
 
-// 4. ОТРИСОВКА КАРТОЧКИ
+// 4. ПЕРЕВОД "HH:MM" В МИНУТЫ ОТ НАЧАЛА СУТОК
+function timeToMinutes(timeStr) {
+  const [hours, minutes] = timeStr.split(':').map(Number);
+  return hours * 60 + minutes;
+}
+
+// 5. ПОИСК ТЕКУЩЕГО ИЛИ СЛЕДУЮЩЕГО УРОКА
+function findCurrentOrNextLesson(lessons, date = new Date()) {
+  const nowMinutes = date.getHours() * 60 + date.getMinutes();
+
+  const currentLesson = lessons.find(
+    l => nowMinutes >= timeToMinutes(l.start) && nowMinutes <= timeToMinutes(l.end)
+  );
+  if (currentLesson) return { lesson: currentLesson, status: 'Идёт сейчас' };
+
+  const nextLesson = lessons.find(l => nowMinutes < timeToMinutes(l.start));
+  if (nextLesson) return { lesson: nextLesson, status: 'Следующий урок' };
+
+  return { lesson: null, status: 'Уроки закончились' };
+}
+
+// 6. ОТРИСОВКА КАРТОЧКИ
 function renderScheduleCard(data) {
   const now = new Date();
   const weekType = getWeekType(now);
@@ -67,20 +88,30 @@ function renderScheduleCard(data) {
     return;
   }
 
-  const lesson = todayLessons[0];
+  const result = findCurrentOrNextLesson(todayLessons, now);
 
-  if (elLabel) elLabel.textContent = 'Следующий урок';
-  if (elSubject) elSubject.textContent = lesson.subject ?? '';
-  if (elRoom) elRoom.textContent = lesson.room ? 'каб. ' + lesson.room : '';
-  if (elTeacher) elTeacher.textContent = lesson.teacher ?? '';
-  if (elTime) elTime.textContent = lesson.start && lesson.end ? `${lesson.start} – ${lesson.end}` : '';
+  if (result.lesson) {
+    const lesson = result.lesson;
 
-  if (lesson.replaced === true && elBadge) {
-    elBadge.style.display = 'inline-block';
+    if (elLabel) elLabel.textContent = result.status;
+    if (elSubject) elSubject.textContent = lesson.subject ?? '';
+    if (elRoom) elRoom.textContent = lesson.room ? 'каб. ' + lesson.room : '';
+    if (elTeacher) elTeacher.textContent = lesson.teacher ?? '';
+    if (elTime) elTime.textContent = lesson.start && lesson.end ? `${lesson.start} – ${lesson.end}` : '';
+
+    if (lesson.replaced === true && elBadge) {
+      elBadge.style.display = 'inline-block';
+    }
+  } else {
+    if (elLabel) elLabel.textContent = 'Статус';
+    if (elSubject) elSubject.textContent = result.status;
+    if (elRoom) elRoom.textContent = '';
+    if (elTeacher) elTeacher.textContent = '';
+    if (elTime) elTime.textContent = '';
   }
 }
 
-// 5. ЗАГРУЗКА ДАННЫХ
+// 7. ЗАГРУЗКА ДАННЫХ
 fetch('schedule.json')
   .then(response => {
     if (!response.ok) {
@@ -99,7 +130,7 @@ fetch('schedule.json')
     }
   });
 
-// 6. СВОРАЧИВАНИЕ КАРТОЧКИ
+// 8. СВОРАЧИВАНИЕ КАРТОЧКИ
 const card = document.getElementById('card');
 if (card) {
   card.addEventListener('click', () => {
