@@ -7,12 +7,16 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="card" id="card">
-    <div class="card-label">Следующий урок</div>
-    <div class="card-subject" id="subject">Информатика</div>
-    <div class="card-room" id="room">каб. 24</div>
-    <div class="card-teacher" id="teacher">учитель</div>
-    <div class="card-time" id="time">через 7 минут</div>
+    <div class="card" id="card">
+    <!-- Плашка замены (по умолчанию скрыта) -->
+    <div class="card-replaced" id="replaced-badge" style="display: none;">Замена!</div>
+    
+    <div class="card-label" id="card-label">Следующий урок</div>
+    <div class="card-subject" id="subject">Загрузка...</div>
+    <div class="card-room" id="room"></div>
+    <div class="card-teacher" id="teacher"></div>
+    <div class="card-time" id="time"></div>
+  </div>
   </div>
   <script src="app.js"></script>
 </body>
