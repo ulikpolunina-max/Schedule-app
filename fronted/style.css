@@ -28,3 +28,29 @@ body {
 .card-room { font-size: 18px; color: #961f1f; font-weight: 600; }
 .card-teacher { font-size: 18px; color: #110e12; font-weight: 600; }
 .card-time { font-size: 15px; color: #961f1f; margin-top: 4px; }
+
+.card-replaced {
+  background-color: #ff4d4f;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  display: inline-block;
+}
+
+/* Свернутое состояние карточки */
+.card.collapsed {
+  padding: 12px 16px; /* уменьшаем отступы */
+}
+/* Прячем всё, кроме предмета, когда карточка свернута */
+.card.collapsed .card-label,
+.card.collapsed .card-room,
+.card.collapsed .card-teacher,
+.card.collapsed .card-time,
+.card.collapsed .card-replaced {
+  display: none;
+}
+/* Курсор-рука, чтобы было понятно, что на карточку можно нажать */
+.card { cursor: pointer; user-select: none; }
