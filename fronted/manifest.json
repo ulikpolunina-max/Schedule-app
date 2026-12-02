@@ -1,0 +1,21 @@
+{
+  "name": "Моё расписание",
+  "short_name": "Расписание",
+  "description": "Карточка с расписанием уроков и кабинетов",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#62c2febd",
+  "theme_color": "#013a81cd",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
